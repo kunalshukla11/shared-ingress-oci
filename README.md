@@ -48,3 +48,4 @@ curl -fsS https://aimtofit-service.com/api/test
 
 Caddy will obtain certificates for the four hostnames on first start. Check DNS and allow time for issuance before testing HTTPS. Both ATF checks should return `hello`. After verification, remove any stopped legacy Caddy containers with `docker rm` and remove the retired `mjw-service_mjw_network` and `atf_atf_network` bridges if present. Keep the named TLS volumes.
 # shared-ingress-oci
+# shared-ingress-oci
