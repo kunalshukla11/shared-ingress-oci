@@ -1,0 +1,24 @@
+name: shared-ingress
+services:
+  caddy:
+    image: ${CADDY_IMAGE:-caddy:2}
+    container_name: shared_caddy_container
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      - oci_ingress
+
+networks:
+  oci_ingress:
+    external: true
+    name: oci_ingress
+
+volumes:
+  caddy_data:
+  caddy_config:

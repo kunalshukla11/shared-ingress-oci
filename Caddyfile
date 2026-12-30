@@ -1,0 +1,34 @@
+# App domains
+oci.dev.app.myjourneywings.com {
+    reverse_proxy mjw_app:3000
+}
+
+# Service domains
+oci.dev.service.myjourneywings.com {
+    reverse_proxy mjw_service:8080
+}
+
+aimtofit.com {
+	handle /api/* {
+		reverse_proxy atf_service:8080 {
+			header_up Host {host}
+		}
+	}
+
+	handle {
+		reverse_proxy atf_app:3000
+	}
+}
+
+aimtofit-service.com {
+	@probe path /actuator/health /api/test
+	handle @probe {
+		reverse_proxy atf_service:8080 {
+			header_up Host {host}
+		}
+	}
+
+	handle {
+		respond 404
+	}
+}
